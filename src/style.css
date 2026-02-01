@@ -1,0 +1,75 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+}
+
+html {
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+#portrait {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 1.5rem;
+  color: white;
+  background: black;
+  z-index: 10;
+}
+
+#landscape {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  background: black;
+  z-index: 10;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+}
+
+/* State control */
+body[data-state="portrait"] #portrait {
+  display: flex;
+}
+
+body[data-state="landscape"] #landscape {
+  display: flex;
+}
+
+body[data-state="immersive"] #portrait,
+body[data-state="immersive"] #landscape {
+  display: none;
+}
+
+body[data-state="immersive"] canvas {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* iOS-specific fixes */
+  width: 100dvw;  /* Dynamic viewport width */
+  height: 100dvh; /* Dynamic viewport height */
+}
+
+
